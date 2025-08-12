@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload Preview + LocalStorage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #imageInput {
+            display: none; /* Hide default file input */
+        }
+        label {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        label:hover {
+            background-color: #45a049;
+        }
+        img {
+            max-width: 200px;
+            margin-top: 10px;
+            display: none;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Upload and Preview Image</h2>
+
+    <!-- Custom upload button -->
+    <label for="imageInput">📤 Upload Image</label>
+    <input type="file" id="imageInput" accept="image/*">
+
+    <!-- Image preview -->
+    <div>
+        <img id="preview" src="" alt="Image preview">
+    </div>
+
+    <script>
+        document.getElementById("imageInput").addEventListener("change", function(event) {
+            const file = event.target.files[0]; // pehla selected file
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const preview = document.getElementById("preview");
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+
+                    console.log(file); // console me file ka detail
+
+                    // localStorage me save (Base64 format)
+                    localStorage.setItem("uploadedImage", e.target.result);
+                };
+
+                reader.readAsDataURL(file); // Base64 me convert karega
+            }
+        });
+
+        // Agar localStorage me image hai to reload par show karo
+        window.onload = function() {
+            const savedImage = localStorage.getItem("uploadedImage");
+            if (savedImage) {
+                const preview = document.getElementById("preview");
+                preview.src = savedImage;
+                preview.style.display = "block";
+            }
+        };
+    </script>
+</body>
+</html>

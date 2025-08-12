@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>All Registered Students</h2>
+  <div id="students"></div>
+  <script>
+    fetch('http://localhost:3000/api/students', {
+      credentials: 'include'
+    })
+      .then(res => {
+        if (!res.ok) throw new Error('Unauthorized');
+        return res.json();
+      })
+      .then(data => {
+        const container = document.getElementById('students');
+        data.forEach(student => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h3>${student.name}</h3>
+            <p><strong>Email:</strong> ${student.email}</p>
+            <p><strong>Branch:</strong> ${student.branch}</p>
+            <p><strong>Year:</strong> ${student.year}</p>
+          `;
+          container.appendChild(card);
+        });
+      })
+      .catch(err => {
+        alert('You must login first!');
+        window.location.href = 'login.html';
+      });
+  </script>
+</body>
+</html>

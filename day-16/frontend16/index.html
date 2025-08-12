@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 Student Manager</h1>
+
+    <form id="studentForm" class="card">
+      <h2>Add New Student</h2>
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="course" placeholder="Course" required>
+      <button type="submit">➕ Add Student</button>
+    </form>
+
+    <div class="table-wrapper card">
+      <h2>All Students</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Course</th></tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

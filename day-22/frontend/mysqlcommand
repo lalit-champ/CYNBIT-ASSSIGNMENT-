@@ -1,0 +1,49 @@
+PS P:\Jecrc\2k25 Coding\cynbit technologies\day-22> psql -U postgres
+>> 
+Password for user postgres: 
+
+psql (15.13)
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+Type "help" for help.
+
+postgres=# CREATE DATABASE day_22db;
+CREATE DATABASE
+postgres=# \c day_22db;
+You are now connected to database "day_22db" as user "postgres".
+day_22db=# CREATE TABLE users (
+day_22db(#     id SERIAL PRIMARY KEY,
+day_22db(#     name VARCHAR(100),
+day_22db(#     email VARCHAR(100) UNIQUE,
+day_22db(#     password TEXT,
+day_22db(#     role VARCHAR(10) DEFAULT 'user'
+day_22db(# );
+CREATE TABLE
+day_22db=# CREATE TABLE table22  (
+day_22db(#     id SERIAL PRIMARY KEY,
+day_22db(#     name VARCHAR(100),
+day_22db(#     email VARCHAR(100) UNIQUE,
+day_22db(#     password TEXT,
+day_22db(#     role VARCHAR(10) DEFAULT 'user'
+day_22db(#                                    
+day_22db(# );
+CREATE TABLE
+day_22db=# show table;
+ERROR:  syntax error at or near "table"
+LINE 1: show table;
+             ^
+day_22db=# SHOW TABLES ;
+ERROR:  unrecognized configuration parameter "tables"
+day_22db=# \l
+                                                         List of databases
+    Name     |  Owner   | Encoding |      Collate       |       Ctype        | ICU Locale | Locale Provider |   Access privileges
+-------------+----------+----------+--------------------+--------------------+------------+-----------------+-----------------------       
+ classdb     | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            |
+ day15_db    | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            |
+ day16db     | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            |
+ day_22db    | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            |
+ postgres    | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            |
+ practice_db | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            |
+ school      | postgres | UTF8     | English_India.1252 | English_India.1252 |            | libc            |
+
